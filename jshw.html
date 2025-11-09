@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>JS Coercion Checker</title>
+</head>
+<body>
+  <h1>JavaScript coercion results</h1>
+  <table id="results" border="1">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Expression</th>
+        <th>Result</th>
+        <th>typeof</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    const exprs = [
+      '"" + 1 + 0',
+      '"" - 1 + 0',
+      'true + false',
+      '6 / "3"',
+      '"2" * "3"',
+      '4 + 5 + "px"',
+      '"$" + 4 + 5',
+      '"4" - 2',
+      '"4px" - 2',
+      '"  -9  " + 5',
+      '"  -9  " - 5',
+      'null + 1',
+      'undefined + 1',
+      '" \\t \\n" - 2',
+      '" \\t 10 \\n" * 2',
+      'true + "true"',
+      '"10" / "2"',
+      '"10" + true',
+      'false - "5"',
+      'null * "5"',
+      'true + true + true',
+      'false + false + 10',
+      '"10" - true',
+      '"10" - false',
+      '"10" + false',
+      '5 * null',
+      '5 * undefined',
+      '5 + null',
+      '5 + undefined',
+      '5 / "2px"',
+      '"1" + 1 + 1',
+      '"1" - 1 + 1',
+      '"1" + (1 - 1)',
+      'true + "2"',
+      '"10" / "0"',
+      '10 / "0"',
+      '"10" * "0"',
+      '"5" + + "5"',
+      '"5" - - "5"',
+      '"5" + - "2"'
+    ];
+
+    function formatValue(v) {
+      if (v === null) return "null";
+      if (v === undefined) return "undefined";
+      if (typeof v === "string") return `"${v}"`;
+      if (Number.isNaN(v)) return "NaN";
+      return String(v);
+    }
+
+    const tbody = document.querySelector("#results tbody");
+
+    exprs.forEach((ex, i) => {
+      let value, type;
+      try {
+        value = eval(ex);
+        type = typeof value;
+      } catch (err) {
+        value = "Error: " + err.message;
+        type = "error";
+      }
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${i + 1}</td><td>${ex}</td><td>${formatValue(value)}</td><td>${type}</td>`;
+      tbody.appendChild(tr);
+    });
+
+    console.log("Coercion results:");
+    exprs.forEach((ex, i) => {
+      try {
+        const v = eval(ex);
+        console.log(`${i + 1}. ${ex} →`, v, "(typeof:", typeof v + ")");
+      } catch (err) {
+        console.log(`${i + 1}. ${ex} → Error:`, err.message);
+      }
+    });
+  </script>
+</body>
+</html>
